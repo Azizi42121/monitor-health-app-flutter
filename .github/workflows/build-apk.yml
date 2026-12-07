@@ -2,42 +2,42 @@ name: Build Flutter APK
 
 on:
   push:
-    branches: [ main ] # Ganti 'main' jika branch utama kamu bernama 'master'
+    branches: [ main ]
+
+# Tambahkan izin agar GitHub Actions bisa membuat Release
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Mengambil kode dari repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Menyiapkan Java (wajib untuk build Android)
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      # 3. Menginstal Flutter SDK
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
           cache: true
 
-      # 4. Mengunduh package/dependencies
       - name: Install dependencies
         run: flutter pub get
 
-      # 5. Build APK (mode release)
       - name: Build APK
         run: flutter build apk --release
 
-      # 6. Menyimpan hasil APK agar bisa diunduh
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
+      # Otomatis unggah APK ke halaman Releases
+      - name: Upload to GitHub Releases
+        uses: softprops/action-gh-release@v2
         with:
-          name: app-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          tag_name: v1.0.${{ github.run_number }}
+          name: Release v1.0.${{ github.run_number }}
+          files: build/app/outputs/flutter-apk/app-release.apk
