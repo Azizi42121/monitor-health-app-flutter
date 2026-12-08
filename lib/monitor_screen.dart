@@ -111,7 +111,7 @@ class _MonitorScreenState extends State<MonitorScreen> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: SensorMetricCard(
-                        title: 'OXYGEN (SpO2)',
+                        title: 'OXYGEN',
                         value: '${telemetry.spo2}',
                         unit: '%',
                         icon: Icons.air,

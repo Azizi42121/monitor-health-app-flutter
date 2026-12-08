@@ -23,15 +23,15 @@ class SensorMetricCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isWarning ? Colors.red.shade50 : Colors.white,
+        color: isWarning ? const Color(0xFFFFEBEE) : const Color(0xFFFFFFFF),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: isWarning ? Colors.red : Colors.black87,
+          color: isWarning ? const Color(0xFFD32F2F) : const Color(0xFF1F1F1F),
           width: 2,
         ),
         boxShadow: const [
           BoxShadow(
-            color: Colors.black87,
+            color: Color(0xFF1F1F1F),
             offset: Offset(4, 4),
           ),
         ],
@@ -40,15 +40,19 @@ class SensorMetricCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14,
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
                 ),
               ),
+              const SizedBox(width: 8),
               Icon(icon, color: accentColor, size: 22),
             ],
           ),
@@ -62,7 +66,9 @@ class SensorMetricCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 32,
                   fontWeight: FontWeight.w900,
-                  color: isWarning ? Colors.red.shade700 : Colors.black,
+                  color: isWarning
+                      ? const Color(0xFFB71C1C)
+                      : const Color(0xFF000000),
                 ),
               ),
               const SizedBox(width: 6),
@@ -71,7 +77,7 @@ class SensorMetricCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: Colors.black54,
+                  color: Color(0xFF616161),
                 ),
               ),
             ],
